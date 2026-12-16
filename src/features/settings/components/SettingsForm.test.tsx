@@ -27,7 +27,7 @@ describe("SettingsForm", () => {
 
     await user.click(screen.getByRole("button", { name: en.common.dark }));
     expect(document.documentElement).toHaveClass("dark");
-    expect(window.localStorage.getItem("finova:theme")).toBe('"dark"');
+    expect(window.localStorage.getItem("financebro:theme")).toBe('"dark"');
   });
 
   it("toggles the glossary widget", async () => {
@@ -38,16 +38,16 @@ describe("SettingsForm", () => {
     expect(toggle).toHaveAttribute("aria-checked", "true");
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-checked", "false");
-    expect(window.localStorage.getItem("finova:glossary")).toBe("false");
+    expect(window.localStorage.getItem("financebro:glossary")).toBe("false");
   });
 
   it("resets preferences to defaults", async () => {
     const user = userEvent.setup();
-    window.localStorage.setItem("finova:theme", '"dark"');
+    window.localStorage.setItem("financebro:theme", '"dark"');
     renderSettings();
 
     await user.click(screen.getByRole("button", { name: en.settings.reset }));
     expect(document.documentElement).not.toHaveClass("dark");
-    expect(window.localStorage.getItem("finova:theme")).toBe('"light"');
+    expect(window.localStorage.getItem("financebro:theme")).toBe('"light"');
   });
 });

@@ -25,11 +25,11 @@ const PreferencesContext = createContext<Preferences | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme, themeHydrated] = useLocalStorage<Theme>(
-    "finova:theme",
+    "financebro:theme",
     "light",
   );
   const [glossaryVisible, setGlossaryVisible, glossaryHydrated] =
-    useLocalStorage<boolean>("finova:glossary", true);
+    useLocalStorage<boolean>("financebro:glossary", true);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");

@@ -53,7 +53,7 @@ describe("GlossaryWidget", () => {
   });
 
   it("hides the widget when the preference is disabled", async () => {
-    window.localStorage.setItem("finova:glossary", "false");
+    window.localStorage.setItem("financebro:glossary", "false");
     renderWidget();
     await waitFor(() =>
       expect(

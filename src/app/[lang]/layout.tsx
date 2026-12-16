@@ -23,7 +23,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Finova — Corporate finance toolkit",
+  title: "Finance Bro — Corporate finance toolkit",
   description:
     "Interactive finance calculators, trilingual lessons and a floating glossary for corporate finance students.",
 };
@@ -69,7 +69,7 @@ function SiteFooter() {
   return (
     <footer className="no-print border-t border-line py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 text-sm text-muted sm:flex-row sm:px-8">
-        <span>Finova — corporate finance toolkit</span>
+        <span>Finance Bro — corporate finance toolkit</span>
         <span>Built from CH01 &amp; CH02 course material</span>
       </div>
     </footer>

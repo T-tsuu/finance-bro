@@ -51,7 +51,7 @@ Things I could not resolve alone while building the first release. Items are ord
 
 | Decision | Current choice | Why / what I need |
 |---|---|---|
-| Product name | **Finova** (placeholder) | Tell me the name you want; it appears in the nav and `<title>`. |
+| Product name | **Finance Bro** | Confirmed — appears in the nav and `<title>`. |
 | Currency labels | `UM`, `DA` as in the source | Confirm, or tell me to use a neutral label / currency selector. |
 | Tool count | 38 calculators | I built more than the planned 25 because you asked for everything in CH01–CH02. Confirm that is desired. |
 | Landing intensity | Antigravity-led (glass, isometric, GSAP) with the Expo palette | Per your answer. Dashboard/tools/lessons stay strict Expo. Confirm after you see it. |

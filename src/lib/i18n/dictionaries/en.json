@@ -45,11 +45,9 @@
     "closeMenu": "Close menu",
     "toggleGlossary": "Toggle glossary",
     "toggleTheme": "Toggle colour theme",
-    "changeLanguage": "Change language",
-    "allSystems": "Study mode"
+    "changeLanguage": "Change language"
   },
   "landing": {
-    "badge": "Built for finance students",
     "heroTitle": "Finance, without the spreadsheet.",
     "heroSubtitle": "Every formula from your corporate finance course — as interactive tools, readable lessons and a glossary that follows you across the site.",
     "ctaPrimary": "Open the workspace",

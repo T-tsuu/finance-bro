@@ -72,13 +72,6 @@ export function LandingPage() {
     <main className="overflow-hidden">
       {/* HERO */}
       <section className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col items-center justify-center px-5 pb-20 pt-24 text-center sm:px-8">
-        <Reveal>
-          <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted">
-            <span className="size-1.5 rounded-full bg-[#3ba55d]" />
-            {l.badge}
-          </span>
-        </Reveal>
-
         <Reveal delay={0.08}>
           <h1 className="font-display mt-7 max-w-5xl text-[2.75rem] text-ink-strong sm:text-6xl lg:text-[5rem]">
             {l.heroTitle}

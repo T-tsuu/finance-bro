@@ -49,10 +49,6 @@ export function AppHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted lg:flex">
-            <span className="size-1.5 rounded-full bg-[#3ba55d]" />
-            {dict.nav.allSystems}
-          </span>
           <ThemeToggle />
           <LocaleSwitcher />
           <button

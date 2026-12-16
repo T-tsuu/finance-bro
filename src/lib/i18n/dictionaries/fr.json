@@ -45,11 +45,9 @@
     "closeMenu": "Fermer le menu",
     "toggleGlossary": "Afficher le lexique",
     "toggleTheme": "Changer le thème",
-    "changeLanguage": "Changer de langue",
-    "allSystems": "Mode étude"
+    "changeLanguage": "Changer de langue"
   },
   "landing": {
-    "badge": "Conçu pour les étudiants en finance",
     "heroTitle": "La finance, sans tableur.",
     "heroSubtitle": "Toutes les formules de votre cours de finance d'entreprise — en outils interactifs, en cours lisibles et en lexique qui vous suit partout.",
     "ctaPrimary": "Ouvrir l'espace de travail",

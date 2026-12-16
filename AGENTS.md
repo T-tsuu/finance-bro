@@ -1,6 +1,14 @@
 # AGENTS.md
 
+## Project Overview
 
+**Finance Bro** is a trilingual (English, French, Arabic — with RTL support) corporate-finance study platform built from the CH01–CH02 course material in `docs/`. It is meant for students revising on their own and for the teacher using it in class: lesson reader, Excel-free calculators, and a floating glossary.
+
+- **Stack:** Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS 4, GSAP (landing only), Vitest + Testing Library.
+- **Routes:** `/[lang]` landing page and `/[lang]/dashboard` with `tools`, `lessons`, `settings`. `src/proxy.ts` redirects locale-less paths using `Accept-Language`; supported locales are `en`, `fr`, `ar`.
+- **Features:** 38 finance calculators (interest, discount, annuities, loans, bonds, equities, valuation) with amortization schedules; 17 lessons translated into all three languages; searchable glossary widget; dark/light theme and widget visibility persisted in `localStorage`; print-friendly lesson view.
+- **Design:** the landing page is antigravity-led (glass surfaces, isometric grid, GSAP scroll motion) on the Expo palette; dashboard and inner pages follow `DESIGN.md` strictly — monochrome, no gradients, Inter, pill geometry, generous spacing.
+- **Source gaps:** `CH02 complet .md` references 20 missing formula images and the lessons are condensed rather than verbatim. Items needing teacher/user review are tracked in `docs/NEEDS_INTERVENTION.md`.
 
 ## Commands
 
@@ -18,6 +26,15 @@ Run `npm run lint` and `npm test` after changes to verify code correctness.
 - `src/components/`, `src/hooks/`, `src/utils/`, `src/types/`, `src/constants/`, `src/lib/`, `src/db/` — shared modules used by both `app` and features. Never import from `app` or `features`.
 
 Dependency flow is strictly unidirectional: shared → features → app. Component files are named `PascalCase.tsx`. Tests are colocated with their code as `*.test.ts(x)`.
+
+## Git Workflow (branching & release)
+
+- **`main` is production.** It is the only branch that gets deployed to Vercel (production). Never commit directly to `main` for feature work.
+- **`dev` is the working branch.** All development happens here. Run `npm run lint` and `npm test` before pushing.
+- **Feature work**: create a feature branch off `dev` (e.g. `feat/...`, `fix/...`), open a Pull Request into `dev`, review, then merge.
+- **Releasing**: open a Pull Request from `dev` into `main` and merge it manually (with approval) to ship to production. Vercel deploys `main` automatically.
+- **Hotfixes**: branch off `main`, fix, PR into `main` (and back-merge into `dev`).
+- Keep `main` and `dev` in sync: after a release, `dev` should be reset/fast-forwarded to `main`.
 
 ## Project Rules
 

@@ -114,6 +114,22 @@ body {
   font-weight: 800;
 }
 
+/* Glossary widget must be positioned against the viewport, not the blurred
+   sticky header, so it lives outside <header> and uses explicit CSS. */
+.glossary-fab {
+  position: fixed;
+  bottom: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 50;
+}
+
+.glossary-panel {
+  position: fixed;
+  bottom: 5rem;
+  inset-inline-end: 1.25rem;
+  z-index: 50;
+}
+
 /* Isometric card grid — landing page only. Flattens on hover. */
 .iso-grid {
   transform: rotateX(52deg) rotateZ(-42deg);

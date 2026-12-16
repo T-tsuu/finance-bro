@@ -54,8 +54,9 @@ export default async function LangLayout({
       <body className="flex min-h-full flex-col">
         <DictionaryProvider dict={dict} locale={lang}>
           <PreferencesProvider>
-            <AppHeader glossarySlot={<GlossaryWidget />} />
+            <AppHeader />
             <div className="flex-1">{children}</div>
+            <GlossaryWidget />
             <SiteFooter />
           </PreferencesProvider>
         </DictionaryProvider>

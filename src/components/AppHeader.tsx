@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/DictionaryProvider";
 import { useDict } from "@/lib/i18n/DictionaryProvider";
 import { localePath } from "@/lib/i18n/types";
 import { ThemeToggle, LocaleSwitcher } from "./Controls";
 
-export function AppHeader({ glossarySlot }: { glossarySlot?: ReactNode }) {
+export function AppHeader() {
   const { locale } = useI18n();
   const dict = useDict();
   const [open, setOpen] = useState(false);
@@ -53,7 +53,6 @@ export function AppHeader({ glossarySlot }: { glossarySlot?: ReactNode }) {
             <span className="size-1.5 rounded-full bg-[#3ba55d]" />
             {dict.nav.allSystems}
           </span>
-          {glossarySlot}
           <ThemeToggle />
           <LocaleSwitcher />
           <button

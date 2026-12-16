@@ -30,6 +30,20 @@ describe("GlossaryWidget", () => {
     expect(screen.queryByText("Volatility")).not.toBeInTheDocument();
   });
 
+  it("uses viewport-anchored positioning classes", async () => {
+    const user = userEvent.setup();
+    renderWidget();
+
+    const button = screen.getByRole("button", { name: en.nav.toggleGlossary });
+    expect(button).toHaveClass("glossary-fab");
+    expect(button).not.toHaveClass("fixed");
+
+    await user.click(button);
+    expect(screen.getByRole("complementary", { name: en.glossary.title })).toHaveClass(
+      "glossary-panel",
+    );
+  });
+
   it("shows an empty state for unknown terms", async () => {
     const user = userEvent.setup();
     renderWidget();

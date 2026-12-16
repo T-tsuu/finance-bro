@@ -33,7 +33,7 @@ export function GlossaryWidget() {
         onClick={() => setOpen((value) => !value)}
         aria-label={dict.nav.toggleGlossary}
         aria-expanded={open}
-        className="glass fixed bottom-5 end-5 z-50 flex size-12 items-center justify-center rounded-full text-ink transition-transform duration-300 ease-out hover:-translate-y-1"
+        className="glass glossary-fab flex size-12 items-center justify-center rounded-full text-ink transition-transform duration-300 ease-out hover:-translate-y-1"
       >
         {open ? <X size={20} /> : <BookOpen size={20} />}
       </button>
@@ -41,7 +41,7 @@ export function GlossaryWidget() {
       {open && (
         <aside
           aria-label={dict.glossary.title}
-          className="glass fixed bottom-20 end-5 z-50 flex max-h-[70vh] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl"
+          className="glass glossary-panel flex max-h-[70vh] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl"
         >
           <div className="border-b border-line px-5 py-4">
             <div className="flex items-baseline justify-between gap-3">

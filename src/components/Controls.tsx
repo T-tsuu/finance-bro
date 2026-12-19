@@ -1,6 +1,7 @@
 "use client";
 
-import { Moon, Sun, Languages } from "lucide-react";
+import { Moon, Sun, Languages, Settings } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useI18n } from "@/lib/i18n/DictionaryProvider";
 import { localeNames, localePath, locales } from "@/lib/i18n/types";
@@ -20,6 +21,21 @@ export function ThemeToggle() {
     >
       {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
     </button>
+  );
+}
+
+export function SettingsButton() {
+  const { locale } = useI18n();
+  const dict = useDict();
+  return (
+    <Link
+      href={localePath(locale, "dashboard/settings")}
+      aria-label={dict.nav.settings}
+      title={dict.nav.settings}
+      className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-ink"
+    >
+      <Settings size={17} />
+    </Link>
   );
 }
 

@@ -47,40 +47,47 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div data-testid="desktop-controls" className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           <LocaleSwitcher />
           <SettingsButton />
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
-            aria-expanded={open}
-            className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink md:hidden"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </div>
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
+          aria-expanded={open}
+          className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink md:hidden"
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
 
       {open && (
-        <nav
-          className="mt-3 rounded-2xl border border-line bg-surface/90 p-3 shadow-[var(--shadow-standard)] backdrop-blur-xl md:hidden"
-          aria-label="Mobile"
-        >
-          <div className="flex flex-col gap-1">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-muted"
-              >
-                {link.label}
-              </Link>
-            ))}
+        <div className="mt-3 rounded-2xl border border-line bg-surface/90 p-3 shadow-[var(--shadow-standard)] backdrop-blur-xl md:hidden">
+          <nav aria-label="Mobile">
+            <div className="flex flex-col gap-1">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-muted"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+          <div
+            data-testid="mobile-controls"
+            className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3"
+          >
+            <ThemeToggle />
+            <LocaleSwitcher />
+            <SettingsButton />
           </div>
-        </nav>
+        </div>
       )}
     </header>
   );

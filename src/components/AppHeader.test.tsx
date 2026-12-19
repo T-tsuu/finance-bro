@@ -61,4 +61,34 @@ describe("AppHeader", () => {
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     expect(within(mobileNav).getAllByRole("link")).toHaveLength(3);
   });
+
+  it("moves the controls into the mobile menu on small screens", async () => {
+    const user = userEvent.setup();
+    const { container } = await renderHeader();
+
+    expect(container.querySelector('[data-testid="desktop-controls"]')).toHaveClass(
+      "hidden",
+      "md:flex",
+    );
+    expect(container.querySelector('[data-testid="mobile-controls"]')).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: en.nav.openMenu }));
+    const mobileControls = container.querySelector('[data-testid="mobile-controls"]')!;
+
+    expect(
+      within(mobileControls as HTMLElement).getByRole("button", {
+        name: en.nav.toggleTheme,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(mobileControls as HTMLElement).getByRole("combobox", {
+        name: en.nav.changeLanguage,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(mobileControls as HTMLElement).getByRole("link", {
+        name: en.nav.settings,
+      }),
+    ).toHaveAttribute("href", "/en/dashboard/settings");
+  });
 });
